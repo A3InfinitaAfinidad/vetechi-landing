@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ReactNode } from 'react';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -7,7 +7,13 @@ import { locales } from '@/i18n.config';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { BUSINESS_DATA, SITE_URL, TEAM } from '@/utils/constants';
+import { BUSINESS_DATA, SITE_URL, TEAM, VISITING_SPECIALISTS } from '@/utils/constants';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#2E7D32',
+};
 
 export async function generateMetadata({
   params,
@@ -30,9 +36,6 @@ export async function generateMetadata({
     icons: {
       icon: '/images/logo/favicon.svg',
     },
-    keywords: isEs
-      ? 'veterinaria, atención veterinaria, David, Chiriquí, Panamá, horario extendido, urgencias telefónicas'
-      : 'veterinary care, David, Chiriquí, Panama, extended hours, after-hours emergencies by phone',
     metadataBase: new URL(SITE_URL),
     openGraph: {
       type: 'website',
@@ -87,18 +90,38 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  const isEs = locale === 'es';
+  const pageUrl = `${SITE_URL}/${locale}/`;
+  const specialties = isEs
+    ? [
+        ...TEAM.map((member) => member.specialtyEs),
+        ...VISITING_SPECIALISTS.map((specialist) => specialist.specialtyEs),
+      ]
+    : [
+        ...TEAM.map((member) => member.specialtyEn),
+        ...VISITING_SPECIALISTS.map((specialist) => specialist.specialtyEn),
+      ];
 
   const schemaOrg = {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": ["VeterinaryCare", "LocalBusiness"],
-        "@id": SITE_URL,
+        "@type": "VeterinaryCare",
+        "@id": pageUrl,
         "name": BUSINESS_DATA.fullName,
-        "url": SITE_URL,
+        "url": pageUrl,
         "telephone": BUSINESS_DATA.phone,
+        "inLanguage": isEs ? 'es-PA' : 'en-PA',
         "sameAs": [BUSINESS_DATA.social.instagram],
-        "description": "Opening hours are in Panama local time (UTC-5).",
+        "description": isEs
+          ? 'Hospital veterinario en David, Chiriquí, con atención para pequeñas, grandes especies y animales no convencionales. Horario local de Panamá (UTC-5); urgencias fuera de horario por llamada.'
+          : 'Veterinary hospital in David, Chiriquí, caring for small and large animals and non-traditional species. Panama local time (UTC-5); after-hours emergencies by phone.',
+        "knowsAbout": specialties,
+        "knowsLanguage": ['es-PA', 'en'],
+        "areaServed": {
+          "@type": "City",
+          "name": isEs ? 'David, Chiriquí, Panamá' : 'David, Chiriquí, Panama'
+        },
         "address": {
           "@type": "PostalAddress",
           "streetAddress": "Antigua vía a Boquete, cerca de Farmacia Liz",
@@ -126,7 +149,7 @@ export default async function LocaleLayout({
         "name": member.name,
         "jobTitle": "Veterinarian",
         "worksFor": {
-          "@id": SITE_URL
+          "@id": pageUrl
         }
       }))
     ]
@@ -135,8 +158,6 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} suppressHydrationWarning translate="no">
       <head>
-        <meta name="theme-color" content="#2E7D32" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" href="/images/logo/favicon.svg" />
         <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />

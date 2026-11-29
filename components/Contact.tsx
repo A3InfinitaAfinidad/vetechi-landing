@@ -2,11 +2,12 @@
 
 import { BUSINESS_DATA } from '@/utils/constants';
 import { Clock, MapPin, Phone } from 'lucide-react';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { SiWhatsapp } from 'react-icons/si';
 
 export default function Contact() {
   const isEs = useLocale() === 'es';
+  const t = useTranslations('contact');
   const message = isEs
     ? 'Hola VETECHI, deseo solicitar atención para mi mascota. ¿Podrían indicarme la disponibilidad?'
     : 'Hello VETECHI, I would like to request care for my pet. Could you please let me know your availability?';
@@ -60,6 +61,21 @@ export default function Contact() {
               </a>
             </div>
             <p className="mt-4 text-sm text-white/70">{BUSINESS_DATA.phone}</p>
+            <div className="mt-8 border-t border-white/15 pt-6">
+              <h4 className="mb-4 text-sm font-bold text-accent-400">
+                {t('stepsHeading')}
+              </h4>
+              <ol className="space-y-3">
+                {t.raw('steps').map((step: string, index: number) => (
+                  <li key={step} className="flex items-start gap-3 text-sm leading-relaxed text-white/80">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
 
           <div className="space-y-7 rounded-3xl border border-gray-200 bg-gray-50 p-8 sm:p-10">

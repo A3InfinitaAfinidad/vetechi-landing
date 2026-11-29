@@ -14,7 +14,7 @@ export default function LanguageSwitcher() {
       const pathWithoutLocale = pathname.replace(/^\/(es|en)(?=\/|$)/, '') || '/';
       const newPathname = `/${newLocale}${pathWithoutLocale === '/' ? '/' : pathWithoutLocale}`;
 
-      window.location.href = newPathname;
+      window.location.href = `${newPathname}${window.location.hash}`;
     });
   };
 

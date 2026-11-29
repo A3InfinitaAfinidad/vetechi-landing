@@ -89,9 +89,20 @@ export default function Team() {
 
 function TeamMemberCard({ member, teamImageMap, isEs }: { member: typeof TEAM[number], teamImageMap: Record<string, string>, isEs: boolean }) {
   const [isFlipped, setIsFlipped] = useState(false);
+  const supportsHover =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   return (
-    <div className="card-glassmorphism overflow-hidden rounded-[2rem]">
+    <div
+      className="card-glassmorphism overflow-hidden rounded-[2rem]"
+      onMouseEnter={() => {
+        if (supportsHover) setIsFlipped(true);
+      }}
+      onMouseLeave={() => {
+        if (supportsHover) setIsFlipped(false);
+      }}
+    >
       {!isFlipped ? (
         <button
           type="button"
@@ -104,6 +115,8 @@ function TeamMemberCard({ member, teamImageMap, isEs }: { member: typeof TEAM[nu
               src={teamImageMap[member.name]}
               alt={member.name}
               fill
+              loading="lazy"
+              decoding="async"
               sizes="(max-width: 768px) 100vw, 25vw"
               className="object-cover transition-transform duration-500 group-hover:scale-105"
               style={{ objectPosition: 'center 10%' }}
@@ -128,7 +141,7 @@ function TeamMemberCard({ member, teamImageMap, isEs }: { member: typeof TEAM[nu
           </span>
         </button>
       ) : (
-        <div className="flex min-h-[560px] flex-col gap-5 rounded-[2rem] border-2 border-accent-500/30 bg-[#1B3B2F] px-5 py-6 text-white sm:px-6">
+        <div className="team-card-reveal flex min-h-[560px] flex-col gap-5 rounded-[2rem] border-2 border-accent-500/30 bg-[#1B3B2F] px-5 py-6 text-white sm:px-6">
           <div className="space-y-5">
             <span className="inline-flex max-w-full rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-accent-100">
               {isEs ? 'Ficha Profesional' : 'Professional Profile'}

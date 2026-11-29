@@ -74,6 +74,8 @@ export default function About() {
                       src="/images/optimized/about/about-1-card.webp"
                       alt="Equipo médico veterinario de VETECHI - Profesionales especializados"
                       fill
+                      loading="lazy"
+                      decoding="async"
                       sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover object-[center_20%] transition-transform duration-700 group-hover:scale-115"
                     />
@@ -93,6 +95,8 @@ export default function About() {
                       src="/images/optimized/about/about-2-card.webp"
                       alt="Procedimiento médico - Ecografía veterinaria en VETECHI"
                       fill
+                      loading="lazy"
+                      decoding="async"
                       sizes="(max-width: 768px) 100vw, 25vw"
                       className="object-cover object-[center_25%] transition-transform duration-700 group-hover:scale-115"
                     />
@@ -112,6 +116,8 @@ export default function About() {
                       src="/images/optimized/about/about-3-card.webp"
                       alt="Tecnología moderna - Equipamiento especializado de VETECHI Hospital"
                       fill
+                      loading="lazy"
+                      decoding="async"
                       sizes="(max-width: 768px) 100vw, 25vw"
                       className="object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-115"
                     />

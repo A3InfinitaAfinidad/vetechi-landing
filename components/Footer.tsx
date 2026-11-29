@@ -29,6 +29,8 @@ export default function Footer() {
                   src="/images/optimized/logo/logo-nav.webp" 
                   alt="VETECHI Hospital Veterinario" 
                   fill
+                  loading="lazy"
+                  decoding="async"
                   className="object-contain brightness-0 invert"
                 />
 

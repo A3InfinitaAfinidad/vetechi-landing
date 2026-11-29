@@ -9,7 +9,7 @@
   "hero": {
     "title": "Hospital Veterinario Chiriquí",
     "brand": "VETECHI",
-    "subheadline": "Veterinary care for small and large animals and exotic species in David, Chiriquí. General consultations are by walk-in; specialized services require an appointment or prior coordination.",
+    "subheadline": "In-person care until 10:00 p.m. for small and large animals and exotic species in David, Chiriquí. After-hours emergencies are handled by phone.",
     "cta1": "Request care on WhatsApp",
     "cta2": "Call for an emergency",
     "hoursHeading": "In-person hours",
@@ -162,6 +162,12 @@
     "title": "Contact",
     "subtitle": "Ready to take care of your pet?",
     "description": "Request care or check availability on WhatsApp. General consultations are by walk-in; some services require an appointment, scheduled session or prior coordination.",
+    "stepsHeading": "What happens after you message us on WhatsApp?",
+    "steps": [
+      "Tell us about your pet and why you are contacting us.",
+      "We confirm the hours or service availability.",
+      "We will be ready to welcome you at VETECHI."
+    ],
     "form": {
       "name": "Name",
       "phone": "Phone",

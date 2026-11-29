@@ -9,7 +9,7 @@
   "hero": {
     "title": "Hospital Veterinario Chiriquí",
     "brand": "VETECHI",
-    "subheadline": "Atención veterinaria para pequeñas, grandes especies y animales exóticos en David, Chiriquí. Consulta general por orden de llegada y servicios especializados con cita o coordinación previa.",
+    "subheadline": "Atención presencial hasta las 10:00 p.m. para pequeñas, grandes especies y animales exóticos en David, Chiriquí. Fuera de horario, las urgencias se atienden por llamada.",
     "cta1": "Solicitar atención por WhatsApp",
     "cta2": "Llamar por urgencia",
     "hoursHeading": "Horario de atención presencial",
@@ -162,6 +162,12 @@
     "title": "Contacto",
     "subtitle": "¿Listo para cuidar a tu mascota?",
     "description": "Solicita atención o consulta disponibilidad por WhatsApp. La atención general es por orden de llegada; algunos servicios requieren cita, jornada o coordinación previa.",
+    "stepsHeading": "¿Qué ocurre al escribirnos por WhatsApp?",
+    "steps": [
+      "Nos indicas cuál es tu mascota y el motivo de consulta.",
+      "Confirmamos el horario o la disponibilidad del servicio.",
+      "Te esperamos en VETECHI."
+    ],
     "form": {
       "name": "Nombre",
       "phone": "Teléfono",

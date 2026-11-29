@@ -26,11 +26,11 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { href: '#inicio', label: isEs ? 'Inicio' : 'Home' },
-    { href: '#servicios', label: isEs ? 'Servicios' : 'Services' },
-    { href: '#equipo', label: isEs ? 'Equipo' : 'Team' },
-    { href: '#emergencias', label: isEs ? 'Urgencias' : 'Emergencies' },
-    { href: '#contacto', label: isEs ? 'Contacto' : 'Contact' },
+    { href: `/${locale}/#inicio`, label: isEs ? 'Inicio' : 'Home' },
+    { href: `/${locale}/#servicios`, label: isEs ? 'Servicios' : 'Services' },
+    { href: `/${locale}/#equipo`, label: isEs ? 'Equipo' : 'Team' },
+    { href: `/${locale}/#emergencias`, label: isEs ? 'Urgencias' : 'Emergencies' },
+    { href: `/${locale}/#contacto`, label: isEs ? 'Contacto' : 'Contact' },
   ];
 
 
@@ -98,6 +98,8 @@ export default function Navbar() {
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="md:hidden text-white text-2xl p-2 m-1"
             aria-label={isEs ? 'Menú' : 'Menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
           </button>
@@ -106,6 +108,7 @@ export default function Navbar() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div
+            id="mobile-navigation"
             className="md:hidden bg-dark-800 pb-4 space-y-3"
           >
             {navLinks.map((link) => (
