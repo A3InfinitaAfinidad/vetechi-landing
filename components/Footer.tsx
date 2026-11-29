@@ -44,10 +44,8 @@ export default function Footer() {
             <p className="text-sm text-gray-300 mb-6 italic font-subtitle">
               {t('slogan')}
             </p>
-            <p className="text-xs text-gray-300 mb-4">
-              {isEs
-                ? 'Hospital Veterinario en David, Chiriquí - Panamá.'
-                : 'Veterinary Hospital in David, Chiriquí - Panama.'}
+              <p className="text-xs text-gray-300 mb-4">
+              {BUSINESS_DATA.fullName} · David, Chiriquí, {isEs ? 'Panamá' : 'Panama'}.
             </p>
             <div className="flex gap-4">
               <a
@@ -87,8 +85,7 @@ export default function Footer() {
               <li className="flex items-start gap-3">
                 <MapPin size={18} className="flex-shrink-0 text-primary-400 mt-0.5" />
                 <div>
-                  <p>{isEs ? 'Antigua Vía a Boquete' : 'Old Boquete Road'}</p>
-                  <p className="text-xs text-gray-300">David, Chiriquí, Panamá</p>
+                  <p>{isEs ? BUSINESS_DATA.address.es : BUSINESS_DATA.address.en}</p>
                 </div>
               </li>
             </ul>
@@ -139,8 +136,13 @@ export default function Footer() {
         <div
           className="text-center text-xs text-gray-400 pt-6 border-t border-gray-800 space-y-1"
         >
-          <p>© {year} VETECHI {isEs ? 'Hospital Veterinario Chiriquí.' : 'Veterinary Hospital Chiriquí.'}</p>
+          <p>{`© ${year} ${BUSINESS_DATA.fullName}.`}</p>
           <p>{t('rights')}.</p>
+          <p>
+            <a href={`/${locale}/privacy/`} className="underline underline-offset-4 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500">
+              {isEs ? 'Política de privacidad' : 'Privacy policy'}
+            </a>
+          </p>
           <p>{t('developedBy')}</p>
         </div>
       </div>

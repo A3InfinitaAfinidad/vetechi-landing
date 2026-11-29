@@ -7,14 +7,14 @@
     "contacto": "Contacto"
   },
   "hero": {
-    "title": "Hospital Veterinario",
+    "title": "Hospital Veterinario Chiriquí",
     "brand": "VETECHI",
-    "subheadline": "Atención veterinaria presencial en horario extendido para pequeñas especies, grandes especies y animales exóticos. En David, Chiriquí, con atención disponible en español e inglés.",
-    "cta1": "Escribir por WhatsApp",
-    "cta2": "Llamar por urgencia fuera de horario",
+    "subheadline": "Atención veterinaria para pequeñas, grandes especies y animales exóticos en David, Chiriquí. Consulta general por orden de llegada y servicios especializados con cita o coordinación previa.",
+    "cta1": "Solicitar atención por WhatsApp",
+    "cta2": "Llamar por urgencia",
     "hoursHeading": "Horario de atención presencial",
-    "afterHoursLabel": "Orientación para urgencias fuera del horario presencial",
-    "afterHoursMessage": "Disponible únicamente por llamada telefónica.",
+    "afterHoursLabel": "Urgencias fuera de horario",
+    "afterHoursMessage": "Urgencias fuera de horario: llamada al +507 6330-3291.",
     "phoneCtaAria": "Llamar para orientación sobre urgencias fuera del horario presencial",
     "trustHeading": "Atención y especies",
     "trustSpecialists": "Atención por especialistas",
@@ -25,28 +25,103 @@
   },
   "stats": {
     "specialists": "4+ Especialistas",
-    "rating": "Valoración Google",
     "emergencies": "Horario presencial",
     "species": "Todas las Especies"
   },
   "about": {
     "title": "Sobre Nosotros",
-    "description": "Somos más que una clínica. Somos el aliado de confianza de tu familia y tus animales en Chiriquí. Detrás de cada consulta y tratamiento hay un equipo apasionado que ama profundamente su trabajo. Recientemente dimos un paso histórico: ahora somos Hospital Veterinario, con instalaciones modernas y equipamiento especializado para brindarte un nivel de atención superior.",
+    "description": "Hospital veterinario en David, Chiriquí, con atención para pequeñas y grandes especies, animales no convencionales, diagnóstico, cirugía y hospitalización.",
     "badge": "Hospital Veterinario"
   },
   "services": {
-    "title": "Servicios de Excelencia",
-    "subtitle": "Atención médica especializada con estándares internacionales",
+    "title": "Servicios veterinarios",
+    "subtitle": "Consulta disponibilidad y modalidad de atención para cada servicio.",
     "items": {
-      "consulta": "Evaluación integral por especialistas para el bienestar preventivo y curativo.",
-      "emergencia": "Urgencias presenciales durante el horario de atención. Fuera de horario, llama al +507 6330-3291.",
-      "cirugia": "Procedimientos quirúrgicos avanzados con monitoreo digital constante.",
-      "laboratorio": "Resultados precisos en minutos con nuestro laboratorio in-house.",
-      "cardiologia": "Diagnóstico y tratamiento de patologías cardiacas complejas.",
-      "exoticos": "Especialistas en aves, reptiles y pequeños mamíferos.",
-      "hospitalizacion": "Cuidados intensivos en un ambiente seguro durante la hospitalización.",
-      "vacunacion": "Protección completa con vacunas y desparasitación.",
-      "endoscopia": "Diagnóstico no invasivo de vías digestivas y respiratorias."
+      "consulta": {
+        "title": "Consulta general",
+        "description": "Atención por orden de llegada durante el horario regular.",
+        "cta": "Solicitar atención"
+      },
+      "emergencia": {
+        "title": "Urgencias",
+        "description": "Durante el horario regular, atención presencial. Fuera de horario, solo por llamada.",
+        "cta": "Llamar por urgencia"
+      },
+      "cirugia": {
+        "title": "Cirugías",
+        "description": "Cirugías generales, ortopédicas y oftálmicas. Requieren evaluación previa.",
+        "cta": "Solicitar valoración quirúrgica"
+      },
+      "hospitalizacion": {
+        "title": "Hospitalización",
+        "description": "Supervisión constante con un asistente vigilando a los pacientes, incluidos pacientes con parvovirus.",
+        "cta": "Consultar con el equipo"
+      },
+      "laboratorio": {
+        "title": "Laboratorio y pruebas rápidas",
+        "description": "Pruebas rápidas: Distemper (moquillo canino), Parvovirus, Ehrlichia / Anaplasma y Leucemia felina (FeLV). Otras pruebas según indicación médica.",
+        "cta": "Consultar pruebas disponibles"
+      },
+      "vacunacion": {
+        "title": "Prevención y vacunación",
+        "description": "Vacunación, desparasitación y consulta preventiva.",
+        "cta": "Consultar disponibilidad"
+      },
+      "farmacia": {
+        "title": "Farmacia veterinaria",
+        "description": "Consulta por WhatsApp la disponibilidad de medicamentos. No publicamos precios fijos.",
+        "cta": "Consultar disponibilidad"
+      },
+      "cardiologia": {
+        "title": "Cardiología veterinaria",
+        "description": "Atención por las Dras. Karla Canto y Danitza Orozco en jornadas especiales programadas con cita previa.",
+        "cta": "Consultar próxima jornada"
+      },
+      "exoticos": {
+        "title": "Especies no convencionales",
+        "description": "Atención para conejos, hurones, tortugas, roedores y aves con la Dra. Annette Sarsanedas en jornadas programadas.",
+        "cta": "Consultar próxima jornada"
+      },
+      "grandes": {
+        "title": "Grandes especies",
+        "description": "Atención de equinos y bovinos con coordinación previa para visitas a domicilio o finca.",
+        "cta": "Coordinar atención"
+      },
+      "ortopedia": {
+        "title": "Ortopedia y cirugía veterinaria",
+        "description": "Atención con la Dra. Kate Hernández con cita previa.",
+        "cta": "Consultar disponibilidad"
+      },
+      "endoscopia": {
+        "title": "Medicina general y endoscopía",
+        "description": "Atención con la Dra. Arantxa Santamaría con cita previa.",
+        "cta": "Consultar disponibilidad"
+      },
+      "dental": {
+        "title": "Odontología y limpieza dental",
+        "description": "La limpieza dental requiere evaluación previa.",
+        "cta": "Solicitar evaluación dental"
+      },
+      "diagnostico": {
+        "title": "Diagnóstico por imagen",
+        "description": "Radiografía y ultrasonido según indicación médica.",
+        "cta": "Consultar disponibilidad"
+      },
+      "cuidados": {
+        "title": "Fisioterapia y rehabilitación",
+        "description": "Evaluación y seguimiento para rehabilitación veterinaria.",
+        "cta": "Consultar con el equipo"
+      },
+      "viajes": {
+        "title": "Viajes con mascotas",
+        "description": "Microchip, certificados de salud y permisos con coordinación previa.",
+        "cta": "Consultar requisitos"
+      },
+      "cachorros": {
+        "title": "Paquete para cachorros",
+        "description": "Consulta, recuento sanguíneo, primera vacuna y desparasitación. Consulta el costo con el equipo.",
+        "cta": "Consultar el paquete"
+      }
     }
   },
   "successStories": {
@@ -64,18 +139,16 @@
       "title": "Especies No Tradicionales",
       "description": "Un guacamayo llegó tras ser atacado por perros. Presentaba lesiones leves en rostro y ala, pero con atención oportuna se encuentra estable y bajo nuestro cuidado experto."
     }
-
   },
-
   "emergencies": {
     "title": "¿Emergencia?",
     "subtitle": "¿Tu mascota tiene una emergencia?",
-    "description": "La atención veterinaria presencial es de lunes a sábado, de 8:00 a.m. a 10:00 p.m., y los domingos, de 10:00 a.m. a 3:00 p.m. Fuera del horario presencial, llama al +507 6330-3291 por una urgencia.",
+    "description": "La atención presencial es de lunes a sábado, de 8:00 a.m. a 10:00 p.m., y los domingos, de 10:00 a.m. a 3:00 p.m. Urgencias fuera de horario: llamada al +507 6330-3291.",
     "cta": "Llamar por urgencia",
     "afterHoursLabel": "Urgencias fuera del horario presencial"
   },
   "testimonials": {
-    "title": "Lo que dicen nuestros clientes"
+    "title": "Reseñas de nuestros clientes"
   },
   "team": {
     "title": "Nuestro Equipo Médico",
@@ -88,7 +161,7 @@
   "contact": {
     "title": "Contacto",
     "subtitle": "¿Listo para cuidar a tu mascota?",
-    "description": "Agenda tu cita o visítanos en David, Chiriquí.",
+    "description": "Solicita atención o consulta disponibilidad por WhatsApp. La atención general es por orden de llegada; algunos servicios requieren cita, jornada o coordinación previa.",
     "form": {
       "name": "Nombre",
       "phone": "Teléfono",

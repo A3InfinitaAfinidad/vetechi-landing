@@ -43,7 +43,7 @@ export default async function Hero() {
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-7 lg:gap-8">
+        <div className="hero-enter flex flex-col gap-7 lg:gap-8">
           <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-12">
             <div className="min-w-0 space-y-5">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#C5A77A]/40 bg-[#C5A77A]/10 px-4 py-2 backdrop-blur-md">
@@ -57,11 +57,11 @@ export default async function Hero() {
                 <h1 className="max-w-2xl font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
                   {isEs ? (
                     <>
-                      {t('title')} <span className="text-accent-400">{t('brand')}</span>
+                      {t('title')}<span className="text-accent-400">{' - '}{t('brand')}</span>
                     </>
                   ) : (
                     <>
-                      <span className="text-accent-400">{t('brand')}</span> {t('title')}
+                      {t('title')}<span className="text-accent-400">{' - '}{t('brand')}</span>
                     </>
                   )}
                 </h1>

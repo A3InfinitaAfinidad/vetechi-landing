@@ -7,14 +7,14 @@
     "contacto": "Contact"
   },
   "hero": {
-    "title": "Veterinary Hospital",
+    "title": "Hospital Veterinario Chiriquí",
     "brand": "VETECHI",
-    "subheadline": "Extended-hours in-person veterinary care for small and large animals, as well as exotic species. In David, Chiriquí, with service available in Spanish and English.",
-    "cta1": "Message us on WhatsApp",
-    "cta2": "Call for after-hours emergency guidance",
+    "subheadline": "Veterinary care for small and large animals and exotic species in David, Chiriquí. General consultations are by walk-in; specialized services require an appointment or prior coordination.",
+    "cta1": "Request care on WhatsApp",
+    "cta2": "Call for an emergency",
     "hoursHeading": "In-person hours",
-    "afterHoursLabel": "After-hours emergency guidance",
-    "afterHoursMessage": "Available by phone call only.",
+    "afterHoursLabel": "After-hours emergencies",
+    "afterHoursMessage": "After-hours emergencies: call +507 6330-3291.",
     "phoneCtaAria": "Call for emergency guidance outside in-person hours",
     "trustHeading": "Care and species",
     "trustSpecialists": "Care by specialists",
@@ -25,28 +25,103 @@
   },
   "stats": {
     "specialists": "4+ Specialists",
-    "rating": "Google Rating",
     "emergencies": "In-person hours",
     "species": "All Species"
   },
   "about": {
     "title": "About Us",
-    "description": "We are more than a clinic. We are your family's trusted partner for animal health in Chiriquí. Behind every consultation and treatment, there's a passionate team that genuinely loves what they do. We recently reached a milestone: we are now a full Veterinary Hospital, with modern facilities and specialized equipment to deliver a higher level of care.",
+    "description": "A veterinary hospital in David, Chiriquí, providing care for small and large animals, non-traditional species, diagnostics, surgery and hospitalization.",
     "badge": "Veterinary Hospital"
   },
   "services": {
-    "title": "Premium Services",
-    "subtitle": "Specialized medical care with international standards",
+    "title": "Veterinary services",
+    "subtitle": "Check availability and care arrangements for each service.",
     "items": {
-      "consulta": "Comprehensive evaluation by specialists for preventive and curative well-being.",
-      "emergencia": "In-person emergency care during regular hours. After hours, call +507 6330-3291.",
-      "cirugia": "Advanced surgical procedures with constant digital monitoring.",
-      "laboratorio": "Accurate results in minutes with our in-house laboratory.",
-      "cardiologia": "Diagnosis and treatment of complex cardiac pathologies.",
-      "exoticos": "Specialists in birds, reptiles, and small mammals.",
-      "hospitalizacion": "Intensive care in a safe environment during hospitalization.",
-      "vacunacion": "Complete protection with vaccination and deworming.",
-      "endoscopia": "Non-invasive diagnosis of digestive and respiratory tracts."
+      "consulta": {
+        "title": "General consultation",
+        "description": "Walk-in care during regular business hours.",
+        "cta": "Request care"
+      },
+      "emergencia": {
+        "title": "Emergencies",
+        "description": "In-person care during regular hours. After hours, emergencies are handled by phone only.",
+        "cta": "Call for an emergency"
+      },
+      "cirugia": {
+        "title": "Surgery",
+        "description": "General, orthopedic and ophthalmic surgery. Prior evaluation is required.",
+        "cta": "Request a surgical evaluation"
+      },
+      "hospitalizacion": {
+        "title": "Hospitalization",
+        "description": "Constant supervision with an assistant watching over patients, including those with parvovirus.",
+        "cta": "Ask our team"
+      },
+      "laboratorio": {
+        "title": "Laboratory and rapid tests",
+        "description": "Rapid tests: Distemper, Parvovirus, Ehrlichia / Anaplasma and feline leukemia (FeLV). Other tests as medically indicated.",
+        "cta": "Ask about available tests"
+      },
+      "vacunacion": {
+        "title": "Preventive care and vaccination",
+        "description": "Vaccination, deworming and preventive consultations.",
+        "cta": "Check availability"
+      },
+      "farmacia": {
+        "title": "Veterinary pharmacy",
+        "description": "Ask on WhatsApp about medication availability. Fixed prices are not published.",
+        "cta": "Check availability"
+      },
+      "cardiologia": {
+        "title": "Veterinary cardiology",
+        "description": "Care by Dr. Karla Canto and Dr. Danitza Orozco during scheduled special sessions by appointment.",
+        "cta": "Ask about the next session"
+      },
+      "exoticos": {
+        "title": "Non-traditional species",
+        "description": "Care for rabbits, ferrets, turtles, rodents and birds with Dr. Annette Sarsanedas during scheduled sessions.",
+        "cta": "Ask about the next session"
+      },
+      "grandes": {
+        "title": "Large animals",
+        "description": "Equine and bovine care with prior coordination for farm or home visits.",
+        "cta": "Coordinate care"
+      },
+      "ortopedia": {
+        "title": "Veterinary orthopedics and surgery",
+        "description": "Care with Dr. Kate Hernández by appointment.",
+        "cta": "Check availability"
+      },
+      "endoscopia": {
+        "title": "General medicine and endoscopy",
+        "description": "Care with Dr. Arantxa Santamaría by appointment.",
+        "cta": "Check availability"
+      },
+      "dental": {
+        "title": "Dentistry and dental cleaning",
+        "description": "Dental cleaning requires prior evaluation.",
+        "cta": "Request a dental evaluation"
+      },
+      "diagnostico": {
+        "title": "Diagnostic imaging",
+        "description": "Radiography and ultrasound as medically indicated.",
+        "cta": "Check availability"
+      },
+      "cuidados": {
+        "title": "Physiotherapy and rehabilitation",
+        "description": "Veterinary rehabilitation evaluation and follow-up.",
+        "cta": "Ask our team"
+      },
+      "viajes": {
+        "title": "Travel with pets",
+        "description": "Microchips, health certificates and permits by prior coordination.",
+        "cta": "Ask about requirements"
+      },
+      "cachorros": {
+        "title": "Puppy package",
+        "description": "Consultation, blood count, first vaccine and deworming. Ask the team about the cost.",
+        "cta": "Ask about the package"
+      }
     }
   },
   "successStories": {
@@ -64,18 +139,16 @@
       "title": "Non-Traditional Species",
       "description": "A macaw arrived after being attacked by dogs. It had minor injuries to its face and wing, but with timely care, it is stable and under our expert care."
     }
-
   },
-
   "emergencies": {
     "title": "Emergency?",
     "subtitle": "Is your pet having an emergency?",
-    "description": "In-person veterinary care is available Monday to Saturday, 8:00 AM to 10:00 PM, and Sunday, 10:00 AM to 3:00 PM. After in-person hours, call +507 6330-3291 for emergencies.",
+    "description": "In-person care is available Monday to Saturday, 8:00 AM to 10:00 PM, and Sunday, 10:00 AM to 3:00 PM. After-hours emergencies: call +507 6330-3291.",
     "cta": "Call for an emergency",
     "afterHoursLabel": "Emergencies outside in-person hours"
   },
   "testimonials": {
-    "title": "What our clients say"
+    "title": "Client reviews"
   },
   "team": {
     "title": "Our Medical Team",
@@ -88,7 +161,7 @@
   "contact": {
     "title": "Contact",
     "subtitle": "Ready to take care of your pet?",
-    "description": "Book an appointment or visit us in David, Chiriquí.",
+    "description": "Request care or check availability on WhatsApp. General consultations are by walk-in; some services require an appointment, scheduled session or prior coordination.",
     "form": {
       "name": "Name",
       "phone": "Phone",

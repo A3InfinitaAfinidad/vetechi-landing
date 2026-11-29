@@ -4,10 +4,27 @@ import { useLocale } from 'next-intl';
 import { SiWhatsapp } from 'react-icons/si';
 import { BUSINESS_DATA } from '@/utils/constants';
 import { isValidWhatsAppUrl, sanitizeWhatsAppText } from '@/utils/validation';
+import { useEffect, useState } from 'react';
 
 export default function WhatsAppButton() {
   const locale = useLocale();
   const isEs = locale === 'es';
+  const [isHeroVisible, setIsHeroVisible] = useState(true);
+
+  useEffect(() => {
+    const hero = document.getElementById('inicio');
+    if (!hero) {
+      setIsHeroVisible(false);
+      return;
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry) setIsHeroVisible(entry.isIntersecting);
+    });
+    observer.observe(hero);
+
+    return () => observer.disconnect();
+  }, []);
 
   const whatsappUrl = BUSINESS_DATA.whatsapp;
   
@@ -16,6 +33,8 @@ export default function WhatsAppButton() {
     console.error('[WhatsAppButton] Invalid WhatsApp URL detected:', whatsappUrl);
     return null;
   }
+
+  if (isHeroVisible) return null;
 
   const message = isEs ? BUSINESS_DATA.whatsappMessages.info.es : BUSINESS_DATA.whatsappMessages.info.en;
   const sanitizedMessage = sanitizeWhatsAppText(message);

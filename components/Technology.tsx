@@ -19,12 +19,10 @@ export default function Technology() {
   const locale = useLocale();
   const isEs = locale === 'es';
   const techs = isEs ? TECHNOLOGY.es : TECHNOLOGY.en;
-  const progressValues = [98, 92, 96, 90, 95, 99, 94, 97];
-
-  const title = isEs ? 'Equipamiento de hospital. Resultados clínicos.' : 'Hospital-grade Equipment. Clinical Results.';
+  const title = isEs ? 'Herramientas para el diagnóstico y cuidado' : 'Tools for diagnosis and care';
   const subtitle = isEs
-    ? 'Tecnología que iguala los estándares internacionales — para diagnósticos precisos y cirugías seguras.'
-    : 'Technology matching international standards — for precise diagnostics and safe surgeries.';
+    ? 'Pruebas y procedimientos que ayudan al equipo veterinario a evaluar cada caso y orientar la atención.'
+    : 'Tests and procedures that help the veterinary team assess each case and guide care.';
 
   return (
     <section id="tecnologia" className="py-20 bg-white">
@@ -51,9 +49,8 @@ export default function Technology() {
         <div
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8"
         >
-          {techs.map((tech, i) => {
+          {techs.map((tech) => {
             const IconComponent = iconMap[tech.icon];
-            const value = progressValues[i % progressValues.length];
             return (
               <div
                 key={tech.title}
@@ -65,19 +62,9 @@ export default function Technology() {
                 <h3 className="text-base font-subtitle font-bold text-dark-900 mb-2">
                   {tech.title}
                 </h3>
-                <p className="text-sm text-gray-600 leading-relaxed mb-6">
+                <p className="text-sm text-gray-600 leading-relaxed">
                   {tech.description}
                 </p>
-                {/* Progress Bar - Variable values */}
-                <div className="flex justify-between text-xs font-bold text-primary-700 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <span>{isEs ? 'Precisión' : 'Precision'}</span>
-                  <span>{value}%</span>
-                </div>
-                <div className="w-full h-1.5 bg-primary-100 rounded-full overflow-hidden">
-                  <div
-                    className="h-full bg-gradient-to-r from-primary-600 to-accent-500"
-                  />
-                </div>
               </div>
             );
           })}

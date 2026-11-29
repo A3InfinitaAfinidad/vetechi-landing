@@ -30,3 +30,6 @@ yarn-error.log*
 
 # open-next
 .open-next/
+
+# Wrangler local preview cache
+.wrangler/

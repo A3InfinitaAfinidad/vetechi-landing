@@ -1,9 +1,7 @@
 import Hero from '@/components/Hero';
 import About from '@/components/About';
 import Services from '@/components/Services';
-import SuccessStories from '@/components/SuccessStories';
 import Emergencies from '@/components/Emergencies';
-import Testimonials from '@/components/Testimonials';
 import Team from '@/components/Team';
 import Technology from '@/components/Technology';
 import Contact from '@/components/Contact';
@@ -27,9 +25,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
       <Hero />
       <div className={belowFoldSectionClass}><About /></div>
       <div className={belowFoldSectionClass}><Services /></div>
-      <div className={belowFoldSectionClass}><SuccessStories /></div>
       <div className={belowFoldSectionClass}><Emergencies /></div>
-      <div className={belowFoldSectionClass}><Testimonials /></div>
       {/* Team renderizado después para no bloquear LCP */}
       <div className={belowFoldSectionClass}><Team /></div>
       <div className={belowFoldSectionClass}><Technology /></div>

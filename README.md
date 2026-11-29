@@ -7,7 +7,7 @@ Atención veterinaria extendida en David, Chiriquí. La atención presencial es 
 ```bash
 npm install
 npm run build
-npm run preview
+npx wrangler pages dev out --compatibility-date=2026-05-28
 ```
 
 ## Deployment

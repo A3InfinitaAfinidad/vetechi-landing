@@ -1,6 +1,6 @@
 'use client';
 
-import { ReactNode, useRef, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 
 interface Parallax3DImageProps {
   children: ReactNode;
@@ -16,8 +16,18 @@ export default function Parallax3DImage({
   const containerRef = useRef<HTMLDivElement>(null);
   const [rotation, setRotation] = useState({ x: 0, y: 0 });
 
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const resetRotation = () => {
+      if (motionPreference.matches) setRotation({ x: 0, y: 0 });
+    };
+
+    motionPreference.addEventListener('change', resetRotation);
+    return () => motionPreference.removeEventListener('change', resetRotation);
+  }, []);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const rect = containerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;

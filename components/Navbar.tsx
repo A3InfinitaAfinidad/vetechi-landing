@@ -28,7 +28,6 @@ export default function Navbar() {
   const navLinks = [
     { href: '#inicio', label: isEs ? 'Inicio' : 'Home' },
     { href: '#servicios', label: isEs ? 'Servicios' : 'Services' },
-    { href: '#exito', label: isEs ? 'Casos de Éxito' : 'Success Stories' },
     { href: '#equipo', label: isEs ? 'Equipo' : 'Team' },
     { href: '#emergencias', label: isEs ? 'Urgencias' : 'Emergencies' },
     { href: '#contacto', label: isEs ? 'Contacto' : 'Contact' },

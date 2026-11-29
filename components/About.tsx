@@ -39,7 +39,9 @@ export default function About() {
               </div>
               <h2 className="text-4xl sm:text-5xl font-display font-extrabold text-dark-900 leading-tight tracking-tight">
                 {isEs ? 'Más que una clínica,' : 'More than a clinic,'}<br />
-                <span className="text-accent-800 italic font-serif">tu aliado de confianza.</span>
+                <span className="text-accent-800 italic font-serif">
+                  {isEs ? 'tu aliado de confianza.' : 'your trusted partner.'}
+                </span>
               </h2>
             </div>
 

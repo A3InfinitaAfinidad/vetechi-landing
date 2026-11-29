@@ -1,20 +1,28 @@
 'use client';
 
 import { BUSINESS_DATA } from '@/utils/constants';
-import { Activity, ArrowRight, Bed, Bell, Bird, Eye, FlaskConical, Heart, Stethoscope, Syringe } from 'lucide-react';
+import { Activity, ArrowRight, Bed, Bell, Bird, Eye, FlaskConical, Heart, Stethoscope, Syringe, Pill, Scan, Bone, Plane, Baby, Waves } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import PremiumServiceContainer from './PremiumServiceContainer';
 
 const SERVICES_CONFIG = [
   { id: 'consulta', icon: Stethoscope },
   { id: 'emergencia', icon: Bell },
-  { id: 'cirugia', icon: Activity },
-  { id: 'hospitalizacion', icon: Bed },
+  { id: 'diagnostico', icon: Scan },
   { id: 'laboratorio', icon: FlaskConical },
+  { id: 'cirugia', icon: Activity },
+  { id: 'ortopedia', icon: Bone },
+  { id: 'endoscopia', icon: Eye },
+  { id: 'hospitalizacion', icon: Bed },
+  { id: 'cuidados', icon: Waves },
+  { id: 'dental', icon: Stethoscope },
   { id: 'vacunacion', icon: Syringe },
+  { id: 'farmacia', icon: Pill },
   { id: 'cardiologia', icon: Heart },
   { id: 'exoticos', icon: Bird },
-  { id: 'endoscopia', icon: Eye },
+  { id: 'grandes', icon: Activity },
+  { id: 'viajes', icon: Plane },
+  { id: 'cachorros', icon: Baby },
 ];
 
 export default function Services() {
@@ -37,12 +45,12 @@ export default function Services() {
             className="inline-block px-4 py-1.5 rounded-full bg-accent-500/10 border border-accent-500/20 mb-6"
           >
             <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-accent-900">
-              {isEs ? 'Especialidades Médicas' : 'Medical Specialties'}
+          {isEs ? 'Atención veterinaria' : 'Veterinary care'}
             </span>
           </div>
           <h2 className="text-4xl sm:text-6xl font-display font-extrabold mb-6 leading-tight text-dark-900 tracking-tight">
-            {isEs ? 'Excelencia en cada' : 'Excellence in every'}<br />
-            <span className="text-primary-700 italic font-serif serif-italic">{isEs ? 'detalle clínico' : 'clinical detail'}</span>
+            {isEs ? 'Servicios para' : 'Care for'}<br />
+            <span className="text-primary-700 italic font-serif serif-italic">{isEs ? 'cada etapa de su cuidado' : 'every stage of their care'}</span>
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
             {t('subtitle')}
@@ -72,27 +80,27 @@ export default function Services() {
                     <h3 className={`text-2xl font-display font-bold leading-tight ${
                       isEmergency ? 'text-white' : 'text-dark-900'
                     }`}>
-                      {t(`items.${service.id}`).split(' ')[0]}
+                      {t(`items.${service.id}.title`)}
                     </h3>
                     
                     <p className={`text-base leading-relaxed font-light ${
                       isEmergency ? 'text-gray-400' : 'text-gray-600'
                     }`}>
-                      {t(`items.${service.id}`)}
+                      {t(`items.${service.id}.description`)}
                     </p>
                     
                     {/* Learn More link with Shine */}
                     <a 
                       href={isEmergency
                         ? BUSINESS_DATA.phoneHref
-                        : `${BUSINESS_DATA.whatsapp}?text=${encodeURIComponent(isEs ? `Hola Vetechi, me gustaría recibir más información sobre el servicio de ${t(`items.${service.id}`)}` : `Hello Vetechi, I'd like more information about the service: ${t(`items.${service.id}`)}`)}`}
+                        : `${BUSINESS_DATA.whatsapp}?text=${encodeURIComponent(isEs ? `Hola VETECHI, deseo consultar sobre ${t(`items.${service.id}.title`)}. ${t(`items.${service.id}.cta`)}.` : `Hello VETECHI, I would like to ask about ${t(`items.${service.id}.title`)}. ${t(`items.${service.id}.cta`)}.`)}`}
                       target={isEmergency ? undefined : '_blank'}
                       rel={isEmergency ? undefined : 'noopener noreferrer'}
                       className={`btn-shine inline-flex items-center gap-2 mt-6 px-6 py-3 min-h-[48px] rounded-lg font-bold uppercase tracking-wider text-sm ${
                         isEmergency ? 'text-accent-500 border border-accent-500' : 'text-white'
                       }`}
                     >
-                      <span>{isEmergency ? (isEs ? 'Llamar por urgencia' : 'Call for an emergency') : (isEs ? 'Saber más' : 'Learn more')}</span>
+                      <span>{t(`items.${service.id}.cta`)}</span>
                       <ArrowRight size={16} className="group-hover:translate-x-2 transition-transform" />
                     </a>
 
@@ -114,7 +122,7 @@ export default function Services() {
             rel="noopener noreferrer"
             className="btn-secondary px-8 py-4 flex items-center gap-3 text-lg group"
           >
-            <span>{isEs ? 'Ver todos los servicios' : 'View all services'}</span>
+            <span>{isEs ? 'Consultar con el equipo' : 'Ask our team'}</span>
             <ArrowRight size={20} className="group-hover:translate-x-2 transition-transform" />
           </a>
         </div>

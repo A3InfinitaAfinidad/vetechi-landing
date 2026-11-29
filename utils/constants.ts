@@ -1,28 +1,23 @@
 export const BUSINESS_DATA = {
   name: 'VETECHI',
-  fullName: 'Hospital Veterinario Chiriquí',
+  fullName: 'Hospital Veterinario Chiriquí - VETECHI',
   phone: '+507 6330-3291',
   phoneHref: 'tel:+50763303291',
   whatsapp: 'https://wa.me/50763303291',
   whatsappMessages: {
-    appointment: {
-      es: 'Hola VETECHI, me gustaría agendar una cita para mi mascota.',
-      en: 'Hello VETECHI, I would like to book an appointment for my pet.',
-    },
     info: {
-      es: 'Hola VETECHI, necesito información sobre sus servicios.',
-      en: 'Hello VETECHI, I need information about your services.',
+      es: 'Hola VETECHI, deseo solicitar atención para mi mascota. ¿Podrían indicarme la disponibilidad?',
+      en: 'Hello VETECHI, I would like to request care for my pet. Could you please let me know your availability?',
     },
   },
   address: {
-    es: 'Antigua Vía a Boquete, diagonal a Farmacia Liz, antes de llegar a Game Park, David, Chiriquí, Panamá',
-    en: 'Old Boquete Road, diagonal to Farmacia Liz, before Game Park, David, Chiriquí, Panama',
+    es: 'Antigua vía a Boquete, cerca de Farmacia Liz, David, Chiriquí, Panamá',
+    en: 'Old Boquete Road, near Farmacia Liz, David, Chiriquí, Panama',
   },
   googleMaps: 'https://maps.app.goo.gl/S9VeaqRXJSKkZZrR8',
   geoReference: 'FH5H+CQ David, Panamá',
   social: {
-    instagram: 'https://www.instagram.com/vetechic4?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==',
-    facebook: 'https://facebook.com/vetechipa',
+    instagram: 'https://www.instagram.com/vetechic4/',
   },
   hours: {
     es: [
@@ -35,18 +30,12 @@ export const BUSINESS_DATA = {
     ],
   },
   afterHoursEmergency: {
-    es: 'Fuera del horario presencial, llama al +507 6330-3291 por una urgencia.',
-    en: 'After in-person hours, call +507 6330-3291 for emergencies.',
-  },
-  googleRating: {
-    stars: 4.8,
-    reviews: 42,
+    es: 'Urgencias fuera de horario: llamada al +507 6330-3291.',
+    en: 'After-hours emergencies: call +507 6330-3291.',
   },
 };
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://vetechi-landing.pages.dev').replace(/\/+$/, '');
-
-export const SHOW_GOOGLE_RATING = true;
+export const SITE_URL = 'https://vetechi-landing.pages.dev';
 
 export const HOURS_ROWS = {
   es: [
@@ -76,14 +65,12 @@ export const HERO_COPY = {
 
 export const STATS = {
   es: [
-    { icon: 'Stethoscope', label: '4+ Especialistas', value: '4+' },
-    { icon: 'Star', label: 'Valoración Google', value: '4.8' },
-    { icon: 'PawPrint', label: 'Todas las Especies', value: 'Todas' },
+    { icon: 'Stethoscope', label: 'Equipo médico', value: '4 médicos' },
+    { icon: 'PawPrint', label: 'Áreas de atención', value: 'Pequeñas, grandes y exóticas' },
   ],
   en: [
-    { icon: 'Stethoscope', label: '4+ Specialists', value: '4+' },
-    { icon: 'Star', label: 'Google Rating', value: '4.8' },
-    { icon: 'PawPrint', label: 'All Species', value: 'All' },
+    { icon: 'Stethoscope', label: 'Medical team', value: '4 veterinarians' },
+    { icon: 'PawPrint', label: 'Areas of care', value: 'Small, large and exotic animals' },
   ],
 };
 
@@ -92,70 +79,29 @@ export const ABOUT_COPY = {
   es: {
     title: 'Sobre Nosotros',
     description:
-      'Somos más que una clínica. Somos el aliado de confianza de tu familia y tus animales en Chiriquí. Detrás de cada consulta y tratamiento hay un equipo apasionado que ama profundamente su trabajo. Recientemente dimos un paso histórico: ahora somos Hospital Veterinario, con instalaciones modernas y equipamiento especializado para brindarte un nivel de atención superior.',
+      'Hospital veterinario en David, Chiriquí, con atención para pequeñas y grandes especies, animales no convencionales, diagnóstico, cirugía y hospitalización.',
     values: [
-      { icon: '❤️', title: 'Atención con Amor', subtitle: 'Care with Love' },
-      { icon: '🏆', title: 'Excelencia Técnica', subtitle: 'Technical Excellence' },
-      { icon: '🕐', title: 'Horario extendido', subtitle: 'Extended hours' },
-      { icon: '🔬', title: 'Tecnología Moderna', subtitle: 'Modern Technology' },
-      { icon: '🤝', title: 'Transparencia', subtitle: 'Transparency' },
-      { icon: '🌱', title: 'Compromiso', subtitle: 'Commitment' },
+      { icon: '❤️', title: 'Atención con Amor', subtitle: 'Escucha y trato respetuoso para cada paciente.' },
+      { icon: '🏆', title: 'Excelencia Técnica', subtitle: 'Evaluación según criterio veterinario.' },
+      { icon: '🕐', title: 'Horario extendido', subtitle: 'Atención según el horario publicado.' },
+      { icon: '🔬', title: 'Tecnología Moderna', subtitle: 'Herramientas de apoyo según indicación médica.' },
+      { icon: '🤝', title: 'Transparencia', subtitle: 'Información clara sobre la modalidad de atención.' },
+      { icon: '🌱', title: 'Compromiso', subtitle: 'Acompañamiento cercano a familias y pacientes.' },
     ],
   },
   en: {
     title: 'About Us',
     description:
-      'We are more than a clinic. We are your family\'s trusted partner for animal health in Chiriquí. Behind every consultation and treatment, there\'s a passionate team that genuinely loves what they do. We recently reached a milestone: we are now a full Veterinary Hospital, with modern facilities and specialized equipment to deliver a higher level of care.',
+      'A veterinary hospital in David, Chiriquí, providing care for small and large animals, non-traditional species, diagnostics, surgery and hospitalization.',
     values: [
-      { icon: '❤️', title: 'Care with Love', subtitle: 'Atención con Amor' },
-      { icon: '🏆', title: 'Technical Excellence', subtitle: 'Excelencia Técnica' },
-      { icon: '🕐', title: 'Extended hours', subtitle: 'Horario extendido' },
-      { icon: '🔬', title: 'Modern Technology', subtitle: 'Tecnología Moderna' },
-      { icon: '🤝', title: 'Transparency', subtitle: 'Transparencia' },
-      { icon: '🌱', title: 'Commitment', subtitle: 'Compromiso' },
+      { icon: '❤️', title: 'Care with Love', subtitle: 'Attentive, respectful care for every patient.' },
+      { icon: '🏆', title: 'Technical Excellence', subtitle: 'Evaluation guided by veterinary judgment.' },
+      { icon: '🕐', title: 'Extended hours', subtitle: 'Care during the published opening hours.' },
+      { icon: '🔬', title: 'Modern Technology', subtitle: 'Support tools used as medically indicated.' },
+      { icon: '🤝', title: 'Transparency', subtitle: 'Clear information about how care is provided.' },
+      { icon: '🌱', title: 'Commitment', subtitle: 'Close support for families and patients.' },
     ],
   },
-};
-
-export const SERVICES = {
-  es: [
-    { icon: '🔍', title: 'Consulta General', description: 'Evaluación completa de tu mascota por nuestros especialistas' },
-    { icon: '🚨', title: 'Urgencias', description: 'Atención presencial durante el horario de atención; fuera de horario, llamar al +507 6330-3291' },
-    { icon: '🏥', title: 'Cirugía Especializada', description: 'Procedimientos quirúrgicos con tecnología avanzada' },
-    { icon: '💉', title: 'Vacunación y Desparasitación', description: 'Protección completa para tu mascota' },
-    { icon: '🧪', title: 'Laboratorio Clínico', description: 'Análisis rápidos y precisos in-house' },
-    { icon: '🛏️', title: 'Hospitalización', description: 'Cuidados intensivos en ambiente seguro' },
-    { icon: '💊', title: 'Farmacia Veterinaria', description: 'Medicamentos de calidad premium' },
-    { icon: '❤️', title: 'Cardiología Veterinaria', description: 'Especialistas en salud cardiaca' },
-    { icon: '📸', title: 'Diagnóstico por Imagen', description: 'RX digital y ultrasonido de precisión' },
-    { icon: '🦷', title: 'Odontología Veterinaria', description: 'Limpieza y tratamientos dentales' },
-    { icon: '🏃', title: 'Fisioterapia y Rehabilitación', description: 'Recuperación post-quirúrgica avanzada' },
-    { icon: '🦎', title: 'Especies Exóticas', description: 'Atención a reptiles, aves y pequeños mamíferos' },
-    { icon: '🐴', title: 'Grandes Especies', description: 'Equinos, bovinos y otros animales de granja' },
-    { icon: '✈️', title: 'Permisología Viajes', description: 'Certificados para viajar con tu mascota' },
-    { icon: '💻', title: 'Telemedicina Veterinaria', description: 'Consultas online disponibles' },
-    { icon: '🎾', title: 'Pasadía y Guardería', description: 'Cuidado y entretenimiento durante el día' },
-    { icon: '👁️', title: 'Endoscopía', description: 'Diagnóstico no invasivo de vías digestivas' },
-  ],
-  en: [
-    { icon: '🔍', title: 'General Consultation', description: 'Complete evaluation by our specialists' },
-    { icon: '🚨', title: 'Emergencies', description: 'In-person care during regular hours; after hours, call +507 6330-3291' },
-    { icon: '🏥', title: 'Specialized Surgery', description: 'Surgical procedures with advanced technology' },
-    { icon: '💉', title: 'Vaccination & Deworming', description: 'Complete protection for your pet' },
-    { icon: '🧪', title: 'Clinical Laboratory', description: 'Fast and accurate in-house analysis' },
-    { icon: '🛏️', title: 'Hospitalization', description: 'Intensive care in a safe environment' },
-    { icon: '💊', title: 'Veterinary Pharmacy', description: 'Premium quality medications' },
-    { icon: '❤️', title: 'Veterinary Cardiology', description: 'Specialists in cardiac health' },
-    { icon: '📸', title: 'Imaging Diagnostics', description: 'Digital X-ray and precision ultrasound' },
-    { icon: '🦷', title: 'Veterinary Dentistry', description: 'Teeth cleaning and dental treatments' },
-    { icon: '🏃', title: 'Physiotherapy & Rehab', description: 'Advanced post-surgical recovery' },
-    { icon: '🦎', title: 'Exotic Species', description: 'Care for reptiles, birds and small mammals' },
-    { icon: '🐴', title: 'Large Animals', description: 'Equine, bovine and farm animals' },
-    { icon: '✈️', title: 'Pet Travel Permits', description: 'Certificates for traveling with your pet' },
-    { icon: '💻', title: 'Veterinary Telemedicine', description: 'Online consultations available' },
-    { icon: '🎾', title: 'Pet Day Care', description: 'Daytime care and entertainment' },
-    { icon: '👁️', title: 'Endoscopy', description: 'Non-invasive diagnostic of digestive tract' },
-  ],
 };
 
 export const EMERGENCIES_COPY = {
@@ -183,59 +129,42 @@ export const EMERGENCIES_COPY = {
   },
 };
 
-export const TESTIMONIALS = [
-  {
-    temporarilyHidden: true,
-    author: 'Quiel Barrios',
-    location: 'David, Chiriquí',
-    rating: 5,
-    es: 'Buen trato al paciente, el Dr. Juan José Gallardo muy profesional. Cubren cualquier emergencia las 24 horas 7 días a la semana. Atendieron a mi chihuahua mini toy Candy en una emergencia. Todo bien, gracias a Dios.',
-    en: 'Great patient care, Dr. Juan José Gallardo was very professional. They cover any emergency 24/7. They treated my mini toy chihuahua Candy in an emergency. All good, thank God.',
-  },
-  {
-    author: 'L R',
-    location: 'Chiriquí',
-    rating: 5,
-    es: 'Los veterinarios y el personal son excelentes. Mi perro tenía una grave úlcera ocular y me atendieron incluso el día de Navidad para tratarla.',
-    en: 'The vets and staff here are great! My dog had a very bad eye ulcer and they even squeezed me in on Christmas Day to treat it.',
-  },
-  {
-    author: 'Tracey de la Coliniere',
-    location: 'Chiriquí',
-    rating: 5,
-    es: 'Solo he tenido un servicio excelente de los veterinarios. Todos muy serviciales y tienen la mayoría de los medicamentos en stock.',
-    en: 'I have only had excellent service from the vets here. Everybody has been very helpful and they stock most medications.',
-  },
-];
-
 export const TEAM = [
   {
     name: 'Dr. Harmodio Arcia',
-    specialtyEs: 'Medicina General y Diagnóstico Clínico',
-    specialtyEn: 'General Medicine & Clinical Diagnosis',
+    specialtyEs: 'Equinos y pequeñas especies',
+    specialtyEn: 'Equine and small animals',
     experience: '7 años',
-    quote: '¡Vamo\' pa\' encima!',
+    quote: '¡Vamo’ pa’ encima!',
+    bioEs: 'Médico Veterinario por la Universidad de Panamá (2018). Cuatro años en Haras San Isidro, Capira; atención en el Hipódromo Presidente Remón y tres años como copropietario de Agroveterinaria Doña Aleja, en Soná.',
+    bioEn: 'Veterinarian, University of Panama (2018). Four years at Haras San Isidro in Capira; work at Hipódromo Presidente Remón; and three years as co-owner of Agroveterinaria Doña Aleja in Soná.',
   },
   {
     name: 'Dra. Kate Hernández',
-    specialtyEs: 'Cirugía y Medicina Interna',
-    specialtyEn: 'Surgery & Internal Medicine',
+    specialtyEs: 'Ortopedia y cirugía veterinaria',
+    specialtyEn: 'Veterinary orthopedics and surgery',
     experience: '7+ años',
     quote: 'La vida es movimiento, el movimiento es vida.',
+    bioEs: 'Médica Veterinaria por la Universidad de Panamá. Pasantía de posgrado en ortopedia en Clínica Universum K9, México, y posgrado en ortopedia y traumatología (2020), auspiciado por la Universidad Católica de Salta.',
+    bioEn: 'Veterinarian, University of Panama. Postgraduate orthopedics internship at Clínica Universum K9 in Mexico and a postgraduate qualification in orthopedics and traumatology (2020), sponsored by the Catholic University of Salta.',
   },
   {
     name: 'Dra. Arantxa Santamaría',
-    specialtyEs: 'Medicina General y Endoscopía',
-    specialtyEn: 'General Medicine & Endoscopy',
+    specialtyEs: 'Medicina veterinaria general y endoscopía',
+    specialtyEn: 'General veterinary medicine and endoscopy',
     experience: '7 años',
-    quote: 'Para llegar más lejos, debemos estar dispuestos a evolucionar.',
+    quote: 'Para llegar más lejos, debemos estar dispuestos a cambiar y evolucionar.',
+    bioEs: 'Médica Veterinaria por la Universidad de Panamá. Siete años en pequeñas especies, con diplomados y enfoque en procedimientos por endoscopía. Atención en español e inglés.',
+    bioEn: 'Veterinarian, University of Panama. Seven years of small animal practice, with diplomas and a focus on endoscopic procedures. Care in Spanish and English.',
   },
   {
     name: 'Dr. Juan José Gallardo',
-    specialtyEs: 'Cardiología y Diagnóstico por Imagen',
-    specialtyEn: 'Cardiology & Diagnostic Imaging',
+    specialtyEs: 'Grandes especies',
+    specialtyEn: 'Large animals',
     experience: '9+ años',
     quote: 'Un día a la vez, pero continúa.',
+    bioEs: 'Médico Veterinario por la Universidad de Panamá. Más de nueve años de experiencia: tres en clínicas de pequeñas especies y urgencias en Ciudad de Panamá, y seis en equinos y clínica de bovinos.',
+    bioEn: 'Veterinarian, University of Panama. More than nine years of experience: three in small animal and emergency clinics in Panama City, and six in equine and bovine practice.',
   },
 ];
 
@@ -252,63 +181,28 @@ export const VISITING_SPECIALISTS = [
   },
   {
     name: 'Dra. Annette Sarsanedas',
-    specialtyEs: 'Especies Exóticas',
-    specialtyEn: 'Exotic Species',
+    specialtyEs: 'Especies no convencionales: conejos, hurones, tortugas, roedores y aves',
+    specialtyEn: 'Non-traditional species: rabbits, ferrets, turtles, rodents and birds',
   },
 ];
 
 export const TECHNOLOGY = {
   es: [
-    { icon: 'Microscope', title: 'Laboratorio In-House', description: 'Resultados express en minutos' },
-    { icon: 'HeartPulse', title: 'Cardiología Digital', description: 'ECG + Ecocardiografía especializada' },
-    { icon: 'Scan', title: 'Radiografía Digital', description: 'Alta resolución y precisión' },
-    { icon: 'Activity', title: 'Ultrasonido Diagnóstico', description: 'Pequeñas y grandes especies' },
-    { icon: 'Eye', title: 'Endoscopía Minimamente Invasiva', description: 'Diagnóstico sin dolor' },
-    { icon: 'Stethoscope', title: 'Monitoreo Anestésico Digital', description: 'Seguridad quirúrgica total' },
-    { icon: 'Zap', title: 'Pruebas Rápidas', description: 'Parvovirus, Distemper, Ehrlichia, FeLV' },
-    { icon: 'ClipboardList', title: 'Historia Clínica Digital', description: 'Registro seguro y accesible' },
+    { icon: 'Microscope', title: 'Laboratorio clínico', description: 'Hemograma, química sanguínea, glucosa, orina, coprológico, citologías, cultivos y raspados según indicación médica.' },
+    { icon: 'Zap', title: 'Pruebas rápidas', description: 'Distemper (moquillo canino), Parvovirus, Ehrlichia / Anaplasma y Leucemia felina (FeLV).' },
+    { icon: 'Scan', title: 'Radiografía', description: 'Apoya la evaluación de huesos y otras estructuras para orientar el diagnóstico veterinario.' },
+    { icon: 'Activity', title: 'Ultrasonido', description: 'Herramienta de apoyo para la evaluación clínica de pequeñas y grandes especies.' },
+    { icon: 'Eye', title: 'Endoscopía', description: 'Permite observar estructuras internas durante procedimientos indicados por el equipo veterinario.' },
+    { icon: 'HeartPulse', title: 'Cardiología', description: 'Evaluaciones por especialistas visitantes en jornadas programadas con cita previa.' },
   ],
   en: [
-    { icon: 'Microscope', title: 'In-House Lab', description: 'Express results in minutes' },
-    { icon: 'HeartPulse', title: 'Digital Cardiology', description: 'ECG + Specialized Echocardiography' },
-    { icon: 'Scan', title: 'Digital X-Ray', description: 'High resolution and precision' },
-    { icon: 'Activity', title: 'Diagnostic Ultrasound', description: 'Small and large animals' },
-    { icon: 'Eye', title: 'Minimally Invasive Endoscopy', description: 'Pain-free diagnosis' },
-    { icon: 'Stethoscope', title: 'Digital Anesthesia Monitoring', description: 'Complete surgical safety' },
-    { icon: 'Zap', title: 'Rapid Tests', description: 'Parvovirus, Distemper, Ehrlichia, FeLV' },
-    { icon: 'ClipboardList', title: 'Digital Medical Records', description: 'Secure and accessible record' },
+    { icon: 'Microscope', title: 'Clinical laboratory', description: 'Blood count, blood chemistry, glucose, urine, fecal tests, cytology, cultures and skin scrapings as medically indicated.' },
+    { icon: 'Zap', title: 'Rapid tests', description: 'Distemper, Parvovirus, Ehrlichia / Anaplasma and feline leukemia (FeLV).' },
+    { icon: 'Scan', title: 'Radiography', description: 'Supports the assessment of bones and other structures to guide veterinary diagnosis.' },
+    { icon: 'Activity', title: 'Ultrasound', description: 'A clinical assessment tool for small and large animals.' },
+    { icon: 'Eye', title: 'Endoscopy', description: 'Allows internal structures to be viewed during procedures recommended by the veterinary team.' },
+    { icon: 'HeartPulse', title: 'Cardiology', description: 'Specialist evaluations during scheduled sessions by appointment.' },
   ],
-};
-
-export const CONTACT_COPY = {
-  es: {
-    title: 'Contacto',
-    subtitle: '¿Listo para cuidar a tu mascota?',
-    description: 'Agenda tu cita o visítanos en David, Chiriquí.',
-    form: {
-      name: 'Nombre',
-      phone: 'Teléfono',
-      petName: 'Nombre de tu mascota',
-      species: 'Especie',
-      reason: 'Motivo de consulta',
-      language: 'Idioma preferido',
-      submit: 'Enviar Mensaje',
-    },
-  },
-  en: {
-    title: 'Contact',
-    subtitle: 'Ready to take care of your pet?',
-    description: 'Book an appointment or visit us in David, Chiriquí.',
-    form: {
-      name: 'Name',
-      phone: 'Phone',
-      petName: 'Pet\'s name',
-      species: 'Species',
-      reason: 'Reason for visit',
-      language: 'Preferred language',
-      submit: 'Send Message',
-    },
-  },
 };
 
 export const COLORS = {

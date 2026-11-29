@@ -1,6 +1,6 @@
 'use client';
 
-import { TEAM, VISITING_SPECIALISTS } from '@/utils/constants';
+import { BUSINESS_DATA, TEAM, VISITING_SPECIALISTS } from '@/utils/constants';
 import { useLocale } from 'next-intl';
 import { useState } from 'react';
 import Image from 'next/image';
@@ -34,7 +34,7 @@ export default function Team() {
             {isEs ? 'Nuestro Equipo Médico' : 'Our Medical Team'}
           </h2>
           <p className="text-lg text-text">
-            {isEs ? 'Especialistas apasionados por tu mascota' : 'Specialists passionate about your pet'}
+            {isEs ? 'Atención para pequeñas y grandes especies' : 'Care for small and large animals'}
           </p>
         </div>
         
@@ -68,8 +68,16 @@ export default function Team() {
                   {isEs ? specialist.specialtyEs : specialist.specialtyEn}
                 </p>
                 <p className="text-xs text-gray-500 mt-3">
-                  {isEs ? 'Jornadas programadas' : 'By appointment'}
+                  {isEs ? 'Jornadas especiales programadas · con cita previa' : 'Scheduled special sessions · by appointment'}
                 </p>
+                <a
+                  href={`${BUSINESS_DATA.whatsapp}?text=${encodeURIComponent(isEs ? `Hola VETECHI, deseo consultar la próxima jornada de ${specialist.name} (${specialist.specialtyEs}).` : `Hello VETECHI, I would like to ask about the next session with ${specialist.name} (${specialist.specialtyEn}).`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-flex min-h-[44px] items-center justify-center rounded-lg bg-primary-700 px-4 py-2 text-sm font-bold text-white hover:bg-primary-600"
+                >
+                  {isEs ? 'Consultar próxima jornada' : 'Ask about the next session'}
+                </a>
               </div>
             ))}
           </div>
@@ -83,86 +91,84 @@ function TeamMemberCard({ member, teamImageMap, isEs }: { member: typeof TEAM[nu
   const [isFlipped, setIsFlipped] = useState(false);
 
   return (
-    <div
-      className="card-glassmorphism"
-    >
-      <div 
-        className={`flip-card aspect-[3/4] cursor-pointer ${isFlipped ? 'flipped' : ''}`}
-        tabIndex={0}
-        onClick={() => setIsFlipped(!isFlipped)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            setIsFlipped(!isFlipped);
-          }
-        }}
-      >
-        <div className="flip-card-inner">
-          {/* ===== FRONT ===== */}
-          <div className="flip-card-front rounded-[2rem] overflow-hidden shadow-xl border border-gray-100">
-            {teamImageMap[member.name] ? (
-              <Image
-                src={teamImageMap[member.name]}
-                alt={member.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 25vw"
-                className="object-cover"
-                style={{ objectPosition: 'center 10%' }}
-              />
-            ) : (
-              <div className="w-full h-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-5xl">
-                👨‍⚕️
-              </div>
-            )}
+    <div className="card-glassmorphism overflow-hidden rounded-[2rem]">
+      {!isFlipped ? (
+        <button
+          type="button"
+          className="group relative block aspect-[3/4] min-h-[560px] w-full overflow-hidden rounded-[2rem] border border-gray-100 text-left focus-visible:outline focus-visible:outline-4 focus-visible:outline-accent-500"
+          onClick={() => setIsFlipped(true)}
+          aria-label={`${isEs ? 'Ver ficha profesional de' : 'View professional profile for'} ${member.name}`}
+        >
+          {teamImageMap[member.name] ? (
+            <Image
+              src={teamImageMap[member.name]}
+              alt={member.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 25vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              style={{ objectPosition: 'center 10%' }}
+            />
+          ) : (
+            <span className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary-400 to-primary-600 text-5xl">
+              👨‍⚕️
+            </span>
+          )}
 
-            {/* Permanent Partial Green Overlay (Bottom 65%) */}
-            <div className="absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-[#1B3B2F]/95 via-[#1B3B2F]/40 to-transparent z-10 pointer-events-none" />
+          <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[65%] bg-gradient-to-t from-[#1B3B2F]/95 via-[#1B3B2F]/40 to-transparent" />
+          <span className="absolute inset-x-0 bottom-0 z-10 p-4 text-left sm:p-5">
+            <span className="mb-1 block break-words font-display text-lg font-bold text-white [overflow-wrap:anywhere] sm:text-xl">
+              {member.name}
+            </span>
+            <span className="block break-words text-xs font-bold leading-snug tracking-[0.06em] text-accent-500 [overflow-wrap:anywhere] sm:text-sm">
+              {isEs ? member.specialtyEs : member.specialtyEn}
+            </span>
+            <span className="mt-3 block text-xs font-semibold text-white/80">
+              {isEs ? 'Ver ficha profesional →' : 'View professional profile →'}
+            </span>
+          </span>
+        </button>
+      ) : (
+        <div className="flex min-h-[560px] flex-col gap-5 rounded-[2rem] border-2 border-accent-500/30 bg-[#1B3B2F] px-5 py-6 text-white sm:px-6">
+          <div className="space-y-5">
+            <span className="inline-flex max-w-full rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.2em] text-accent-100">
+              {isEs ? 'Ficha Profesional' : 'Professional Profile'}
+            </span>
 
-            {/* Front Text */}
-            <div className="absolute inset-x-0 bottom-0 p-6 z-20">
-              <h3 className="text-xl font-display font-bold text-white mb-1">
+            <div>
+              <h3 className="break-words font-display text-xl font-bold leading-tight [overflow-wrap:anywhere] sm:text-2xl">
                 {member.name}
               </h3>
-              <p className="text-sm text-accent-500 font-bold uppercase tracking-[0.2em]">
+              <p className="mt-2 break-words text-xs font-bold uppercase leading-snug tracking-[0.06em] text-accent-100 [overflow-wrap:anywhere] sm:text-sm">
                 {isEs ? member.specialtyEs : member.specialtyEn}
               </p>
             </div>
-          </div>
 
-          {/* ===== BACK ===== */}
-          <div className="flip-card-back rounded-[2rem] overflow-hidden shadow-2xl border-2 border-accent-500/30 bg-[#1B3B2F] p-8 flex flex-col justify-between">
-            <div className="space-y-5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20">
-                <span className="text-[9px] font-bold text-accent-100 uppercase tracking-[0.3em]">
-                  {isEs ? 'Ficha Profesional' : 'Professional Profile'}
-                </span>
-              </div>
-
-              <div>
-                <h3 className="text-2xl font-display font-bold text-white leading-tight">
-                  {member.name}
-                </h3>
-                <p className="text-sm text-accent-100 font-bold uppercase tracking-wider mt-2">
-                  {isEs ? member.specialtyEs : member.specialtyEn}
-                </p>
-              </div>
-
-              <div className="pt-4 border-t border-white/15">
-                <p className="text-white/80 italic text-sm leading-relaxed">
-                  &ldquo;{member.quote}&rdquo;
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3 pt-4">
-              <div className="w-2 h-2 rounded-full bg-[#C5A77A]" />
-              <p className="text-[11px] text-white/70 uppercase tracking-widest font-bold">
-                {member.experience} {isEs ? 'DE TRAYECTORIA' : 'EXPERIENCE'}
+            <div className="border-t border-white/15 pt-4">
+              <p className="mb-4 break-words text-sm leading-relaxed text-white/80 [overflow-wrap:anywhere]">
+                {isEs ? member.bioEs : member.bioEn}
+              </p>
+              <p className="break-words text-sm italic leading-relaxed text-white/80 [overflow-wrap:anywhere]">
+                &ldquo;{member.quote}&rdquo;
               </p>
             </div>
           </div>
+
+          <div className="mt-auto flex items-start gap-3 border-t border-white/15 pt-4">
+            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-[#C5A77A]" />
+            <p className="break-words text-[11px] font-bold uppercase leading-snug tracking-[0.08em] text-white/70 [overflow-wrap:anywhere]">
+              {member.experience} {isEs ? 'DE TRAYECTORIA' : 'EXPERIENCE'}
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="mt-1 min-h-11 self-start rounded-lg border border-white/25 px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent-500"
+            onClick={() => setIsFlipped(false)}
+          >
+            {isEs ? 'Volver a la foto' : 'Back to photo'}
+          </button>
         </div>
-      </div>
+      )}
     </div>
   );
 }

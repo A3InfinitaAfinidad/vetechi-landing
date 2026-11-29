@@ -7,7 +7,7 @@ import { locales } from '@/i18n.config';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import { BUSINESS_DATA, SHOW_GOOGLE_RATING, SITE_URL, TEAM } from '@/utils/constants';
+import { BUSINESS_DATA, SITE_URL, TEAM } from '@/utils/constants';
 
 export async function generateMetadata({
   params,
@@ -17,8 +17,8 @@ export async function generateMetadata({
   const { locale } = await params;
   const isEs = locale === 'es';
   const title = isEs
-    ? 'VETECHI | Atención veterinaria extendida en David, Chiriquí'
-    : 'VETECHI | Extended veterinary care in David, Chiriquí';
+    ? 'Hospital Veterinario Chiriquí - VETECHI | David, Panamá'
+    : 'Hospital Veterinario Chiriquí - VETECHI | David, Panama';
   const description = isEs
     ? 'Atención presencial: lunes a sábado, 8:00 a.m.–10:00 p.m.; domingos, 10:00 a.m.–3:00 p.m. Fuera del horario presencial, llama al +507 6330-3291 por una urgencia.'
     : 'In-person hours: Monday to Saturday, 8:00 AM–10:00 PM; Sunday, 10:00 AM–3:00 PM. After in-person hours, call +507 6330-3291 for emergencies.';
@@ -40,7 +40,7 @@ export async function generateMetadata({
       url: pageUrl,
       title,
       description,
-      siteName: 'VETECHI',
+      siteName: BUSINESS_DATA.fullName,
       images: [
         {
           url: '/images/optimized/hero/hero-bg.webp',
@@ -97,9 +97,11 @@ export default async function LocaleLayout({
         "name": BUSINESS_DATA.fullName,
         "url": SITE_URL,
         "telephone": BUSINESS_DATA.phone,
+        "sameAs": [BUSINESS_DATA.social.instagram],
+        "description": "Opening hours are in Panama local time (UTC-5).",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "Antigua Vía a Boquete, diagonal a Farmacia Liz, antes de llegar a Game Park",
+          "streetAddress": "Antigua vía a Boquete, cerca de Farmacia Liz",
           "addressLocality": "David",
           "addressRegion": "Chiriquí",
           "addressCountry": "PA"
@@ -117,14 +119,7 @@ export default async function LocaleLayout({
             "opens": "10:00",
             "closes": "15:00"
           }
-        ],
-        ...(SHOW_GOOGLE_RATING ? {
-          "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.8",
-            "reviewCount": "42"
-          }
-        } : {})
+        ]
       },
       ...TEAM.map(member => ({
         "@type": "Person",
@@ -145,21 +140,6 @@ export default async function LocaleLayout({
         <link rel="icon" href="/images/logo/favicon.svg" />
         <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png" />
         <link rel="manifest" href="/manifest.json" />
-        {/* Google Analytics */}
-        <script
-          async
-          src={`https://www.googletagmanager.com/gtag/js?id=G-VETECHI2026`}
-        />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', 'G-VETECHI2026');
-            `,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaOrg) }}
