@@ -143,20 +143,6 @@ export default async function LocaleLayout({
           "addressRegion": "Chiriquí",
           "addressCountry": "PA"
         },
-        "location": { "@id": locationId }
-      },
-      {
-        "@type": "Place",
-        "@id": locationId,
-        "name": BUSINESS_DATA.fullName,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Antigua vía a Boquete, cerca de Farmacia Liz",
-          "addressLocality": "David",
-          "addressRegion": "Chiriquí",
-          "addressCountry": "PA"
-        },
-        "hasMap": BUSINESS_DATA.googleMaps,
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -170,7 +156,21 @@ export default async function LocaleLayout({
             "opens": "10:00",
             "closes": "15:00"
           }
-        ]
+        ],
+        "location": { "@id": locationId }
+      },
+      {
+        "@type": "Place",
+        "@id": locationId,
+        "name": BUSINESS_DATA.fullName,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Antigua vía a Boquete, cerca de Farmacia Liz",
+          "addressLocality": "David",
+          "addressRegion": "Chiriquí",
+          "addressCountry": "PA"
+        },
+        "hasMap": BUSINESS_DATA.googleMaps
       },
       ...TEAM.map(member => ({
         "@type": "Person",
