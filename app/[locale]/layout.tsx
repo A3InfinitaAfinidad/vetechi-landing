@@ -62,7 +62,7 @@ export async function generateMetadata({
     alternates: {
       canonical: pageUrl,
       languages: {
-        es: `${SITE_URL}/es/`,
+        'es-PA': `${SITE_URL}/es/`,
         en: `${SITE_URL}/en/`,
         'x-default': `${SITE_URL}/es/`,
       },
@@ -92,6 +92,14 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const isEs = locale === 'es';
   const pageUrl = `${SITE_URL}/${locale}/`;
+  const pageId = `${pageUrl}#webpage`;
+  const locationId = `${pageUrl}#location`;
+  const pageTitle = isEs
+    ? 'Hospital Veterinario Chiriquí - VETECHI | David, Panamá'
+    : 'Hospital Veterinario Chiriquí - VETECHI | David, Panama';
+  const pageDescription = isEs
+    ? 'Hospital veterinario en David, Chiriquí, con atención para pequeñas, grandes especies y animales no convencionales. Horario local de Panamá (UTC-5); urgencias fuera de horario por llamada.'
+    : 'Veterinary hospital in David, Chiriquí, caring for small and large animals and non-traditional species. Panama local time (UTC-5); after-hours emergencies by phone.';
   const specialties = isEs
     ? [
         ...TEAM.map((member) => member.specialtyEs),
@@ -106,16 +114,22 @@ export default async function LocaleLayout({
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "VeterinaryCare",
+        "@type": "WebPage",
+        "@id": pageId,
+        "url": pageUrl,
+        "name": pageTitle,
+        "description": pageDescription,
+        "inLanguage": isEs ? 'es-PA' : 'en',
+        "mainEntity": { "@id": pageUrl }
+      },
+      {
+        "@type": ["VeterinaryCare", "LocalBusiness"],
         "@id": pageUrl,
         "name": BUSINESS_DATA.fullName,
         "url": pageUrl,
         "telephone": BUSINESS_DATA.phone,
-        "inLanguage": isEs ? 'es-PA' : 'en-PA',
         "sameAs": [BUSINESS_DATA.social.instagram],
-        "description": isEs
-          ? 'Hospital veterinario en David, Chiriquí, con atención para pequeñas, grandes especies y animales no convencionales. Horario local de Panamá (UTC-5); urgencias fuera de horario por llamada.'
-          : 'Veterinary hospital in David, Chiriquí, caring for small and large animals and non-traditional species. Panama local time (UTC-5); after-hours emergencies by phone.',
+        "description": pageDescription,
         "knowsAbout": specialties,
         "knowsLanguage": ['es-PA', 'en'],
         "areaServed": {
@@ -129,6 +143,20 @@ export default async function LocaleLayout({
           "addressRegion": "Chiriquí",
           "addressCountry": "PA"
         },
+        "location": { "@id": locationId }
+      },
+      {
+        "@type": "Place",
+        "@id": locationId,
+        "name": BUSINESS_DATA.fullName,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Antigua vía a Boquete, cerca de Farmacia Liz",
+          "addressLocality": "David",
+          "addressRegion": "Chiriquí",
+          "addressCountry": "PA"
+        },
+        "hasMap": BUSINESS_DATA.googleMaps,
         "openingHoursSpecification": [
           {
             "@type": "OpeningHoursSpecification",
@@ -156,7 +184,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} suppressHydrationWarning translate="no">
+    <html lang={isEs ? 'es-PA' : 'en'} suppressHydrationWarning translate="no">
       <head>
         <link rel="icon" href="/images/logo/favicon.svg" />
         <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png" />

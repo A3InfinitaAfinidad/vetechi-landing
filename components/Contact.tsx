@@ -84,9 +84,19 @@ export default function Contact() {
               <div>
                 <h3 className="font-subtitle font-bold text-dark-900 mb-2">{isEs ? 'Ubicación' : 'Location'}</h3>
                 <p className="text-text">{isEs ? BUSINESS_DATA.address.es : BUSINESS_DATA.address.en}</p>
-                <a href={BUSINESS_DATA.googleMaps} target="_blank" rel="noopener noreferrer" className="text-primary-800 font-semibold hover:underline text-sm mt-2 inline-block">
-                  {isEs ? 'Ver en Google Maps' : 'View on Google Maps'} →
-                </a>
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+                  <a href={BUSINESS_DATA.googleMaps} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-primary-800 hover:underline">
+                    {isEs ? 'Ver en Google Maps' : 'View on Google Maps'} →
+                  </a>
+                  <a
+                    href={`https://waze.com/ul?q=${encodeURIComponent(`${BUSINESS_DATA.fullName}, ${BUSINESS_DATA.address.es}`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center rounded-lg border border-primary-700 px-3 text-primary-800 transition-colors hover:bg-primary-50"
+                  >
+                    {isEs ? 'Abrir en Waze' : 'Open in Waze'}
+                  </a>
+                </div>
               </div>
             </div>
             <div className="flex gap-4">
