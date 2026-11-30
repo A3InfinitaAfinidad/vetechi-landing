@@ -46,10 +46,12 @@ export async function generateMetadata({
       siteName: BUSINESS_DATA.fullName,
       images: [
         {
-          url: '/images/optimized/hero/hero-bg.webp',
+          url: '/images/og-image.jpg',
           width: 1200,
           height: 630,
-          alt: 'VETECHI Hospital Veterinario',
+          alt: isEs
+            ? 'Hospital Veterinario Chiriquí - VETECHI'
+            : 'Veterinary Hospital Chiriquí - VETECHI',
         },
       ],
     },
@@ -57,7 +59,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: ['/images/optimized/hero/hero-bg.webp'],
+      images: ['/images/og-image.jpg'],
     },
     alternates: {
       canonical: pageUrl,
